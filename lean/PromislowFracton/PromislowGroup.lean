@@ -118,9 +118,8 @@ def inv (g : ElemP) : ElemP :=
    g.c⟩
 
 /-- Natural-number power in `P`. -/
-def pow (g : ElemP) : Nat → ElemP
-  | 0 => one
-  | k + 1 => mul g (pow g k)
+def pow (g : ElemP) (n : Nat) : ElemP :=
+  Nat.rec one (fun _ ih => mul g ih) n
 
 theorem one_mul (g : ElemP) : mul one g = g := by
   cases g with | mk ix iy iz c =>
@@ -193,26 +192,36 @@ theorem sq_in_N (g : ElemP) :
 theorem pow_of_e (ix iy iz : Int) (n : Nat) :
     pow ⟨ix, iy, iz, Coset.e⟩ n = ⟨(n : Int) * ix, (n : Int) * iy, (n : Int) * iz, Coset.e⟩ := by
   induction n with
-  | zero => simp [pow, one]
+  | zero => change one = _; simp [one]
   | succ k ih =>
-    simp only [pow, ih, mul, Coset.mulCocycle, Coset.signX, Coset.signY, Coset.signZ, ElemP.mk.injEq, and_true]
+    have hps : pow ⟨ix, iy, iz, Coset.e⟩ (k + 1) = mul ⟨ix, iy, iz, Coset.e⟩ (pow ⟨ix, iy, iz, Coset.e⟩ k) := rfl
+    rw [hps, ih]
+    simp only [mul, Coset.mulCocycle, Coset.signX, Coset.signY, Coset.signZ, ElemP.mk.injEq, and_true]
     refine ⟨?_, ?_, ?_⟩ <;> grind
 
 /-- Power law `pow g (m + n) = mul (pow g m) (pow g n)`. -/
 theorem pow_add (g : ElemP) (m n : Nat) : pow g (m + n) = mul (pow g m) (pow g n) := by
   induction m with
-  | zero => simp [pow, one_mul]
+  | zero =>
+    rw [Nat.zero_add]
+    change pow g n = mul one (pow g n)
+    rw [one_mul]
   | succ k ih =>
-    rw [Nat.succ_add, pow, pow, ih, mul_assoc]
+    have h1 : pow g (k + 1 + n) = mul g (pow g (k + n)) := by rw [Nat.succ_add]; rfl
+    have h2 : pow g (k + 1) = mul g (pow g k) := rfl
+    rw [h1, h2, ih, mul_assoc]
 
 /-- Power law `pow (mul g g) m = pow g (2 * m)`. -/
 theorem pow_sq (g : ElemP) (m : Nat) : pow (mul g g) m = pow g (2 * m) := by
   induction m with
-  | zero => simp [pow]
+  | zero => rfl
   | succ k ih =>
+    have h1 : pow (mul g g) (k + 1) = mul (mul g g) (pow (mul g g) k) := rfl
     have h2 : 2 * (k + 1) = 2 + 2 * k := by omega
-    rw [pow, ih, h2, pow_add]
-    simp [pow, mul_one]
+    have h3 : pow g 2 = mul g g := by
+      change mul g (mul g one) = mul g g
+      rw [mul_one]
+    rw [h1, ih, h2, pow_add, h3]
 
 /-- **Constructive Torsion-Freeness of the Promislow Group `P`:**
     No non-identity element has finite order. -/

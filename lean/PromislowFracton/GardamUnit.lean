@@ -37,12 +37,13 @@ namespace PromislowFracton
 /-! ### Canonical Sorted Sparse Group-Ring & 3D Laurent Polynomial Arithmetic -/
 
 def cmp3 (a b : Int × Int × Int) : Ordering :=
-  match compare a.1 b.1 with
-  | .eq =>
-    match compare a.2.1 b.2.1 with
-    | .eq => compare a.2.2 b.2.2
-    | o => o
-  | o => o
+  Ordering.casesOn (motive := fun _ => Ordering) (compare a.1 b.1)
+    .lt
+    (Ordering.casesOn (motive := fun _ => Ordering) (compare a.2.1 b.2.1)
+      .lt
+      (compare a.2.2 b.2.2)
+      .gt)
+    .gt
 
 def spInsert {K : Type} (cmp : K → K → Ordering) (k : K) (v : Int) :
     List (K × Int) → List (K × Int)
@@ -130,10 +131,10 @@ def lpMul (a b : LPoly3) : LPoly3 :=
       if w = 0 then none else some ((p1.1 + p2.1, p1.2.1 + p2.2.1, p1.2.2 + p2.2.2), w))
 
 def zpBlochMat (u : ZPElem) (row col : Coset) : LPoly3 :=
-  u.foldl (fun acc (g, v) =>
-    let (dx, dy, dz, col') := Coset.mulCocycle row g.c
-    if col = col' then
-      spInsert cmp3 (Coset.signX row * g.ix + dx, Coset.signY row * g.iy + dy, Coset.signZ row * g.iz + dz) v acc
+  u.foldl (fun acc gv =>
+    let mc := Coset.mulCocycle row gv.1.c
+    if col = mc.2.2.2 then
+      spInsert cmp3 (Coset.signX row * gv.1.ix + mc.1, Coset.signY row * gv.1.iy + mc.2.1, Coset.signZ row * gv.1.iz + mc.2.2.1) gv.2 acc
     else acc) []
 
 def lpDet3 (a00 a01 a02 a10 a11 a12 a20 a21 a22 : LPoly3) : LPoly3 :=
@@ -574,7 +575,7 @@ theorem no_2_pow_21_sign_lift_of_gardam_unit
 /-- A linear cellular automaton on the Hantzsche–Wendt crystal `P` with finite neighborhood `u ∈ R[P]`:
     `(linCA u cfg)(g) = ∑_{(h, c) ∈ u} c · cfg(g · h)` (left `P`-equivariant convolution!). -/
 def linCA {R : Type} [SimpleCommRing R] (u : GroupRingElem R) (cfg : ElemP → R) : ElemP → R :=
-  fun g => u.foldl (fun acc (h, c) => SimpleCommRing.add acc (SimpleCommRing.mul c (cfg (ElemP.mul g h))))
+  fun g => u.foldl (fun acc hc => SimpleCommRing.add acc (SimpleCommRing.mul hc.2 (cfg (ElemP.mul g hc.1))))
     SimpleCommRing.zero
 
 /-- Left `P`-shift of a configuration `cfg : ElemP → R`. -/

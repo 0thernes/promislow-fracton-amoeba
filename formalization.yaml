@@ -1,7 +1,7 @@
 # yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/formalization.schema.json
 # SPDX-License-Identifier: Apache-2.0
-version: v0.4
-release_version: 1.0.0
+version: "v0.4"
+release_version: "1.0.0"
 project:
   name: 'Promislow-Fracton-Amoeba: Hantzsche-Wendt Group Rings, All-Prime Type-II Fracton Codes, and 3D
     Non-Hermitian B4 Eigenvalue Monodromy'
@@ -52,7 +52,9 @@ sources:
 - title: 'Promislow-Fracton-Amoeba: Hantzsche-Wendt Group Rings, All-Prime Type-II Fracton Codes, and
     3D Non-Hermitian B4 Eigenvalue Monodromy (v1.0.0)'
   authors:
-  - Alexander Stephen Donahue (ORCID 0009-0006-8168-9648, Independent Researcher, Spokane, WA, USA)
+  - name: Alexander Stephen Donahue
+    github: 0thernes
+    orcid: 0009-0006-8168-9648
   id: https://github.com/0thernes/promislow-fracton-amoeba
   type: original-proof
   relationship: other
@@ -60,14 +62,14 @@ sources:
     external DOI, arXiv ID, or peer review is claimed prior to confirmed external assignment.
 - title: A counterexample to the unit conjecture for group rings
   authors:
-  - Alexander Stephen Donahue (ORCID 0009-0006-8168-9648, Independent Researcher, Spokane, WA, USA)
+  - Giles Gardam
   id: https://doi.org/10.4007/annals.2021.194.3.9
   type: paper
   relationship: background
   note: Constructs the 21-term unit in F_2[P] analyzed in Theorems T1e, T1f, T1g, T2e, and T3c.
 - title: More counterexamples to the unit conjecture for group rings
   authors:
-  - Alexander Stephen Donahue (ORCID 0009-0006-8168-9648, Independent Researcher, Spokane, WA, USA)
+  - Alan G. Murray
   id: https://arxiv.org/abs/2106.02147
   type: paper
   relationship: background
@@ -76,7 +78,7 @@ sources:
     has non-trivial units remains open.
 - title: Local stabilizer codes in three dimensions without string logical operators
   authors:
-  - Alexander Stephen Donahue (ORCID 0009-0006-8168-9648, Independent Researcher, Spokane, WA, USA)
+  - Jeongwan Haah
   id: https://doi.org/10.1103/PhysRevA.83.042330
   type: paper
   relationship: background
@@ -84,14 +86,16 @@ sources:
     facts about its curve, not string operators.
 - title: Commuting Pauli Hamiltonians as maps between free modules
   authors:
-  - Alexander Stephen Donahue (ORCID 0009-0006-8168-9648, Independent Researcher, Spokane, WA, USA)
+  - Jeongwan Haah
   id: https://doi.org/10.1007/s00220-013-1810-2
   type: paper
   relationship: background
   note: Establishes the Laurent polynomial module formalism extended to non-Abelian R[P] in T2a and T2e.
 - title: Amoeba Formulation of Non-Bloch Band Theory in Arbitrary Dimensions
   authors:
-  - Alexander Stephen Donahue (ORCID 0009-0006-8168-9648, Independent Researcher, Spokane, WA, USA)
+  - Hong-Yi Wang
+  - Fei Song
+  - Zhong Wang
   id: https://doi.org/10.1103/PhysRevX.14.021011
   type: paper
   relationship: background
@@ -99,7 +103,10 @@ sources:
     lemmas, and no amoeba or Ronkin function is defined in Lean.
 - title: Homotopy characterization of non-Hermitian Hamiltonians
   authors:
-  - Alexander Stephen Donahue (ORCID 0009-0006-8168-9648, Independent Researcher, Spokane, WA, USA)
+  - Charles C. Wojcik
+  - Xiao-Qi Sun
+  - Tomáš Bzdušek
+  - Shanhui Fan
   id: https://doi.org/10.1103/PhysRevB.101.205417
   type: paper
   relationship: background

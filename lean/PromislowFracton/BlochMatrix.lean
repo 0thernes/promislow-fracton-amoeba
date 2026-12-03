@@ -134,17 +134,17 @@ theorem mon_mul (pt : TorusPt R) (i1 j1 k1 i2 j2 k2 : Int) :
 
 /-- Klein four-group `V₄` action on `TorusPt R`. -/
 def v4 (c : Coset) (pt : TorusPt R) : TorusPt R :=
-  match c with
-  | Coset.e  => pt
-  | Coset.a  => ⟨pt.x, pt.xi, pt.yi, pt.y, pt.zi, pt.z,
-                 pt.hx, SimpleCommRing.mul_comm pt.y pt.yi ▸ pt.hy,
-                 SimpleCommRing.mul_comm pt.z pt.zi ▸ pt.hz⟩
-  | Coset.b  => ⟨pt.xi, pt.x, pt.y, pt.yi, pt.zi, pt.z,
-                 SimpleCommRing.mul_comm pt.x pt.xi ▸ pt.hx, pt.hy,
-                 SimpleCommRing.mul_comm pt.z pt.zi ▸ pt.hz⟩
-  | Coset.ab => ⟨pt.xi, pt.x, pt.yi, pt.y, pt.z, pt.zi,
-                 SimpleCommRing.mul_comm pt.x pt.xi ▸ pt.hx,
-                 SimpleCommRing.mul_comm pt.y pt.yi ▸ pt.hy, pt.hz⟩
+  Coset.casesOn (motive := fun _ => TorusPt R) c
+    pt
+    ⟨pt.x, pt.xi, pt.yi, pt.y, pt.zi, pt.z,
+     pt.hx, SimpleCommRing.mul_comm pt.y pt.yi ▸ pt.hy,
+     SimpleCommRing.mul_comm pt.z pt.zi ▸ pt.hz⟩
+    ⟨pt.xi, pt.x, pt.y, pt.yi, pt.zi, pt.z,
+     SimpleCommRing.mul_comm pt.x pt.xi ▸ pt.hx, pt.hy,
+     SimpleCommRing.mul_comm pt.z pt.zi ▸ pt.hz⟩
+    ⟨pt.xi, pt.x, pt.yi, pt.y, pt.z, pt.zi,
+     SimpleCommRing.mul_comm pt.x pt.xi ▸ pt.hx,
+     SimpleCommRing.mul_comm pt.y pt.yi ▸ pt.hy, pt.hz⟩
 
 theorem mon_v4 (c : Coset) (pt : TorusPt R) (i j k : Int) :
     mon (v4 c pt) i j k = mon pt (Coset.signX c * i) (Coset.signY c * j) (Coset.signZ c * k) := by
@@ -297,13 +297,13 @@ def coeff (u : GroupRingElem R) (g : ElemP) : R :=
 
 def blochSingle (g : ElemP) (c : R) (pt : TorusPt R) : Mat4 R :=
   fun row col =>
-    let (dx, dy, dz, col') := Coset.mulCocycle row g.c
-    if col = col' then
+    let mc := Coset.mulCocycle row g.c
+    if col = mc.2.2.2 then
       SimpleCommRing.mul c
         (TorusPt.mon pt
-          (Coset.signX row * g.ix + dx)
-          (Coset.signY row * g.iy + dy)
-          (Coset.signZ row * g.iz + dz))
+          (Coset.signX row * g.ix + mc.1)
+          (Coset.signY row * g.iy + mc.2.1)
+          (Coset.signZ row * g.iz + mc.2.2.1))
     else
       SimpleCommRing.zero
 
@@ -420,10 +420,10 @@ theorem blochEval_mul (u v : GroupRingElem R) (pt : TorusPt R) :
     rw [blochEval_add, hmap, ih, blochEval_cons, mat4_mul_add_left]
 
 def psiFormal (u : GroupRingElem R) (row col : Coset) (pt : Int × Int × Int) : R :=
-  u.foldl (fun acc (g, c) =>
-    let (dx, dy, dz, col') := Coset.mulCocycle row g.c
-    if col = col' ∧ pt = (Coset.signX row * g.ix + dx, Coset.signY row * g.iy + dy, Coset.signZ row * g.iz + dz)
-    then SimpleCommRing.add acc c
+  u.foldl (fun acc gc =>
+    let mc := Coset.mulCocycle row gc.1.c
+    if col = mc.2.2.2 ∧ pt = (Coset.signX row * gc.1.ix + mc.1, Coset.signY row * gc.1.iy + mc.2.1, Coset.signZ row * gc.1.iz + mc.2.2.1)
+    then SimpleCommRing.add acc gc.2
     else acc) SimpleCommRing.zero
 
 /-- **Theorem `T1b` (Part 2 — Exact Faithfulness / Injectivity of `Ψ`).** -/
@@ -550,8 +550,8 @@ def blochAtSign (P Q R_ S sx sy sz : Int) : Mat4 Int :=
   fun row col =>
     let spow (s : Int) (e : Int) : Int := if e % 2 = 0 then 1 else s
     let term (c : Coset) (v : Int) : Int :=
-      let (dx, dy, dz, col') := Coset.mulCocycle row c
-      if col = col' then v * spow sx dx * spow sy dy * spow sz dz else 0
+      let mc := Coset.mulCocycle row c
+      if col = mc.2.2.2 then v * spow sx mc.1 * spow sy mc.2.1 * spow sz mc.2.2.1 else 0
     term .e P + term .a Q + term .b R_ + term .ab S
 
 /-- **Theorem `T1d` (Exact Eight-Sign-Point Factorization Theorem).** -/

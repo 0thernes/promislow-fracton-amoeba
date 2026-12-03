@@ -720,9 +720,7 @@ theorem universal_all_prime_no_strings_theorem :
 /-! ### Theorem `T2d`: Odd-Prime Torsion Floor & First Odd-`L` Quartic Threshold (`p = 23`, `L = 11`) -/
 
 def modPow (base exp p : Nat) : Nat :=
-  match exp with
-  | 0 => 1 % p
-  | k + 1 => (base * modPow base k p) % p
+  Nat.rec (1 % p) (fun _ ih => (base * ih) % p) exp
 
 /-- Check if `p` has ANY `𝔽_p`-rational odd-order root `(x, y, z) ∈ (𝔽_pˣ)³` of Haah `CC1`
     (equivalently, an odd `L` dividing `p - 1` with `x^L = y^L = z^L = 1 (mod p)`). -/
