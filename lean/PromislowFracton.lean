@@ -10,3 +10,4 @@ public import PromislowFracton.HaahFractons
 public import PromislowFracton.NonHermitianAmoeba
 public import PromislowFracton.NonVacuity
 public import PromislowFracton.AdversarialTests
+public import PromislowFracton.SupportMinimalityBridge

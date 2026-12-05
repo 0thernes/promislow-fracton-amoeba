@@ -34,3 +34,13 @@ depend strictly on a subset of `[propext, Classical.choice, Quot.sound]`.
 #print axioms PromislowFracton.strengthened_no_sign_lift_of_gardam_support
 #print axioms PromislowFracton.NonVacuity.nonvac_all_hypotheses
 #print axioms PromislowFracton.Adversarial.all_adversarial_refutations
+
+-- Sovereign Upstream Bridge Theorems (mo-513417: Gardam support-21 minimality)
+#print axioms PromislowFracton.SupportMinimalityBridge.unit_support_odd
+#print axioms PromislowFracton.SupportMinimalityBridge.F2L.isUnit_length_one
+#print axioms PromislowFracton.SupportMinimalityBridge.det4_mul_char2
+#print axioms PromislowFracton.SupportMinimalityBridge.blochDet_isUnit_of_isF2Unit
+#print axioms PromislowFracton.SupportMinimalityBridge.no_unit_support_3
+#print axioms PromislowFracton.SupportMinimalityBridge.no_nontrivial_unit_support_le_4
+#print axioms PromislowFracton.SupportMinimalityBridge.gardam_unit_isF2Unit
+#print axioms PromislowFracton.SupportMinimalityBridge.gardam_minimality_reduction
