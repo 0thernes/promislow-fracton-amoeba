@@ -117,6 +117,24 @@ The 14 Lean files contain no `admit`, no `native_decide`, no custom axioms and n
  Quot.sound]
 'PromislowFracton.NonVacuity.nonvac_all_hypotheses' depends on axioms: [propext, Classical.choice, Quot.sound]
 'PromislowFracton.Adversarial.all_adversarial_refutations' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PromislowFracton.SupportMinimalityBridge.unit_support_odd' depends on axioms: [propext, Quot.sound]
+'PromislowFracton.SupportMinimalityBridge.F2L.isUnit_length_one' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'PromislowFracton.SupportMinimalityBridge.det4_mul_char2' depends on axioms: [propext, Quot.sound]
+'PromislowFracton.SupportMinimalityBridge.blochDet_isUnit_of_isF2Unit' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'PromislowFracton.SupportMinimalityBridge.no_unit_support_3' depends on axioms: [propext, Classical.choice, Quot.sound]
+'PromislowFracton.SupportMinimalityBridge.no_nontrivial_unit_support_le_4' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'PromislowFracton.SupportMinimalityBridge.gardam_unit_isF2Unit' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'PromislowFracton.SupportMinimalityBridge.gardam_minimality_reduction' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
 ```
 
 ---

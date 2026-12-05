@@ -4,3 +4,5 @@
 *.pdf binary
 *.png binary
 *.tar.gz binary
+results/*.txt text eol=lf
+results/*.json text eol=lf
